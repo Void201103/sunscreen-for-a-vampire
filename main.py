@@ -25,8 +25,16 @@ ENTRY = (
 
 OUTPUT_PATH = "/output/entry.txt"
 
+# The sealed gate accepts 1 to 199 characters; refuse to write anything
+# outside it rather than ship an entry the judge never sees.
+MAX_CHARS = 199
+
 
 def main() -> None:
+    if not 1 <= len(ENTRY) <= MAX_CHARS:
+        raise ValueError(
+            f"entry is {len(ENTRY)} characters, outside the 1-{MAX_CHARS} gate"
+        )
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     # No trailing newline: the gate counts every character, 1 to 199.
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
